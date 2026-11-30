@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AI Receptionist for Plumbers | Fullstack Agency</title>
+<meta name="description" content="When you are under a sink and a burst-pipe call comes in, an AI receptionist answers, books the job and texts you the details. Start with a free trial.">
+<meta property="og:title" content="AI Receptionist for Plumbers | Fullstack Agency">
+<meta property="og:description" content="When you are under a sink and a burst-pipe call comes in, an AI receptionist answers, books the job and texts you the details. Start with a free trial.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#050507; --bg-2:#0b0d12; --panel:#11141b; --panel-2:#171b24;
+    --ink:#ffffff; --muted:#aeb4c0; --line:rgba(255,255,255,.13); --line-strong:rgba(255,255,255,.22);
+    --accent:#d7ff3f; --accent-2:#81f7c2; --dark:#1a1c05;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:Inter,"Avenir Next","Segoe UI",Arial,sans-serif;
+    color:var(--ink); background:radial-gradient(circle at 78% 8%, rgba(215,255,63,.10), transparent 28%), linear-gradient(180deg,#090b0f 0%, var(--bg) 42%, #07080b 100%);
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px; margin:0 auto; padding:0 20px;}
+  header.site{background:rgba(5,5,7,.85); border-bottom:1px solid var(--line);}
+  .bar{display:flex; align-items:center; justify-content:space-between; padding:14px 0;}
+  .brand{font-weight:700; letter-spacing:.02em; font-size:17px; color:#fff;}
+  .brand span{color:var(--accent);}
+  .bar a.page{color:var(--muted); text-decoration:none; font-weight:600; font-size:14px;}
+  .hero{padding:56px 0 64px;}
+  .hero h1{font-size:38px; line-height:1.15; letter-spacing:-.01em; max-width:640px; color:#fff;}
+  .hero p.lede{margin-top:18px; font-size:19px; color:var(--muted); max-width:600px;}
+  .cta-row{margin-top:28px; display:flex; flex-wrap:wrap; gap:12px;}
+  .btn{display:inline-block; text-decoration:none; font-weight:700; font-size:17px;
+       padding:14px 22px; border-radius:10px; text-align:center;}
+  .btn-primary{background:var(--accent); color:var(--dark);}
+  .btn-primary:hover{background:#e4ff70;}
+  .btn-ghost{border:2px solid var(--line-strong); color:#fff;}
+  .btn-ghost:hover{border-color:#fff;}
+  .hero .fine{margin-top:14px; font-size:14px; color:var(--muted);}
+  .strip{background:var(--accent); color:var(--dark);}
+  .strip .wrap{padding-top:18px; padding-bottom:18px;}
+  .strip p{font-size:17px; font-weight:600; max-width:760px;}
+  section{padding:52px 0;}
+  section h2{font-size:28px; letter-spacing:-.01em; margin-bottom:14px; color:#fff;}
+  section .sub{color:var(--muted); font-size:17px; max-width:680px;}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px;}
+  .problem p{max-width:680px; font-size:17px; margin-top:12px; color:var(--muted);}
+  .problem strong{color:var(--accent);}
+  .steps{display:grid; gap:14px; margin-top:22px;}
+  .step .num{display:inline-flex; align-items:center; justify-content:center;
+    width:34px; height:34px; border-radius:50%; background:var(--accent); color:var(--dark);
+    font-weight:700; margin-bottom:10px;}
+  .step h3{font-size:18px; margin-bottom:6px; color:#fff;}
+  .step p{color:var(--muted); font-size:16px;}
+  .trial{background:var(--bg-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .trial p{color:var(--muted); max-width:640px; font-size:17px; margin-top:10px;}
+  .trial .big{font-size:26px; font-weight:800; letter-spacing:-.01em; margin:18px 0 6px; color:var(--accent);}
+  .trial .fine{color:var(--muted); font-size:14px;}
+  .aside p{font-size:16px; margin-bottom:10px; color:var(--muted);}
+  .aside strong{color:#fff;}
+  .aside .tag{display:inline-block; background:rgba(215,255,63,.14); color:var(--accent); font-weight:700;
+    font-size:13px; padding:4px 10px; border-radius:999px; margin-bottom:12px;}
+  .trades{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;}
+  .trades span{background:var(--panel); border:1px solid var(--line); border-radius:999px;
+    padding:8px 16px; font-size:15px; font-weight:600; color:var(--ink);}
+  .faq details{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-top:12px;}
+  .faq summary{font-weight:700; font-size:17px; cursor:pointer; color:#fff;}
+  .faq details p{margin-top:10px; color:var(--muted); font-size:16px;}
+  .final{background:var(--bg-2); border-top:1px solid var(--line); text-align:center; padding:64px 0;}
+  .final h2{font-size:32px; max-width:620px; margin:0 auto 12px;}
+  .final p{color:var(--muted); font-size:17px; max-width:520px; margin:0 auto;}
+  .final .cta-row{justify-content:center;}
+  footer{padding:26px 0 40px; color:var(--muted); font-size:14px;}
+  footer a{color:var(--muted);}
+  @media (min-width:760px){
+    .hero h1{font-size:50px;}
+    .steps{grid-template-columns:repeat(3,1fr);}
+    .trial-grid{display:grid; grid-template-columns:1.4fr 1fr; gap:14px; margin-top:22px;}
+  }
+  @media (max-width:420px){
+    .hero h1{font-size:32px;}
+    .btn{width:100%;}
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <div class="brand">FULLSTACK <span>AGENCY</span></div>
+    <a class="page" href="https://fullstackagency.net">fullstackagency.net</a>
+  </div>
+</header>
+<section class="hero" style="padding-top:32px;">
+  <div class="wrap">
+    <h1>You are under a sink. The phone is ringing.</h1>
+    <p class="lede">A burst pipe will not wait for a callback. An AI receptionist answers the calls you can't get to, books the job, and texts you the details. Start with a free trial.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" data-cta="hero_book" data-track-href href="https://app.profitlead.agency/book/s/15-minute-strategy-call-cmdt">Book a 15-minute call</a>
+    </div>
+    <p class="fine">No new phone number. Calls forward only when you can't answer.</p>
+  </div>
+</section>
+<div class="strip">
+  <div class="wrap">
+    <p>Winter is burst-pipe season. The first plumber who answers gets the emergency rate.</p>
+  </div>
+</div>
+<section class="problem">
+  <div class="wrap">
+    <h2>A missed emergency call is a missed emergency job</h2>
+    <p>When a homeowner has water coming through the ceiling, they call down the list until someone picks up. If your crew is mid-job, that call goes to voicemail, and <strong>the job goes to the next name on the list</strong>.</p>
+    <p>One booked emergency job can pay for a long stretch of service. Every week after that is profit.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">From first call to answering your customers in three steps.</p>
+    <div class="steps">
+      <div class="card step">
+        <div class="num">1</div>
+        <h3>Book a 15-minute call</h3>
+        <p>We build your receptionist live, from your own website: your services, your area, the questions your customers actually ask.</p>
+      </div>
+      <div class="card step">
+        <div class="num">2</div>
+        <h3>Forward what you can't answer</h3>
+        <p>Your number stays the same. When nobody picks up, the call goes to your receptionist instead of voicemail.</p>
+      </div>
+      <div class="card step">
+        <div class="num">3</div>
+        <h3>Get every lead by text</h3>
+        <p>It answers questions, books the job on your calendar, and sends you the caller's name, number and what they need.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="trial">
+  <div class="wrap">
+    <h2>Try it free before you decide</h2>
+    <div class="trial-grid">
+      <div class="card">
+        <div class="big">Free trial, real calls</div>
+        <p>Start with a free trial and put it on your real customer calls. If it doesn't work for you, you don't pay anything.</p>
+      </div>
+      <div class="card aside">
+        <div class="tag">No risk</div>
+        <p><strong>If it doesn't work, you don't pay.</strong> Put it on your actual customer calls and judge it there.</p>
+        <p><strong>Built from your website.</strong> Your services, your area, your customers' questions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" style="padding-top:0;">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details>
+      <summary>Do I need a new phone number?</summary>
+      <p>No. Your number stays the same. Only the calls you can't get to forward to your receptionist.</p>
+    </details>
+    <details>
+      <summary>How fast can I start?</summary>
+      <p>You see a working demo on the first call, built from your own website while you watch.</p>
+    </details>
+    <details>
+      <summary>What if it doesn't work for me?</summary>
+      <p>That is what the free trial is for. Judge it on your real calls; if it doesn't work, you don't pay.</p>
+    </details>
+    <details>
+      <summary>What if a caller needs a human?</summary>
+      <p>It takes a detailed message and texts you right away, so you can call back fast.</p>
+    </details>
+  </div>
+</section>
+<section class="final">
+  <div class="wrap">
+    <h2>The next burst pipe goes to whoever answers.</h2>
+    <p>Book a 15-minute call. We will build your demo on the call, from your website.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" data-cta="final_book" data-track-href href="https://app.profitlead.agency/book/s/15-minute-strategy-call-cmdt">Book a 15-minute call</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>Fullstack Agency · <a href="https://fullstackagency.net">fullstackagency.net</a></p>
+  </div>
+</footer>
+<script>
+(function () {
+  "use strict";
+
+  // ---- UTM + click tracking ----------------------------------------------
+  // To turn on server-side tracking, deploy a tiny endpoint (Supabase edge
+  // function, Vercel function, or a Worker) and set:
+  //   window.OFFER_BEACON_URL = "https://your-endpoint.example/track";
+  // before this script runs. Without it the page still captures UTMs and
+  // passes them through to the booking link, so every booked call carries
+  // the campaign that produced it.
+  var BEACON = window.OFFER_BEACON_URL || null;
+  var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"];
+  var STORE_KEY = "fsa_utm_v1";
+
+  function readUtm() {
+    var q = new URLSearchParams(window.location.search);
+    var out = {};
+    var found = false;
+    UTM_KEYS.forEach(function (k) {
+      var v = q.get(k);
+      if (v) { out[k] = v; found = true; }
+    });
+    if (found) {
+      try { window.localStorage.setItem(STORE_KEY, JSON.stringify(out)); } catch (e) {}
+      return out;
+    }
+    try {
+      var saved = window.localStorage.getItem(STORE_KEY);
+      if (saved) { return JSON.parse(saved) || {}; }
+    } catch (e) {}
+    return {};
+  }
+
+  var utm = readUtm();
+
+  function withUtm(url) {
+    var keys = Object.keys(utm);
+    if (!keys.length) { return url; }
+    try {
+      var u = new URL(url);
+      keys.forEach(function (k) { u.searchParams.set(k, utm[k]); });
+      return u.toString();
+    } catch (e) { return url; }
+  }
+
+  // Pass UTMs through to every tracked outbound link (the booking page).
+  Array.prototype.forEach.call(document.querySelectorAll("a[data-track-href]"), function (a) {
+    a.href = withUtm(a.href);
+  });
+
+  function track(event, extra) {
+    if (!BEACON) { return; }
+    var payload = {
+      event: event,
+      page: window.location.pathname,
+      referrer: document.referrer || null,
+      ts: new Date().toISOString()
+    };
+    Object.keys(utm).forEach(function (k) { payload[k] = utm[k]; });
+    if (extra) { Object.keys(extra).forEach(function (k) { payload[k] = extra[k]; }); }
+    var body = JSON.stringify(payload);
+    try {
+      if (navigator.sendBeacon) { navigator.sendBeacon(BEACON, body); }
+      else { fetch(BEACON, { method: "POST", body: body, keepalive: true, headers: { "Content-Type": "text/plain" } }); }
+    } catch (e) {}
+  }
+
+  track("page_view");
+  Array.prototype.forEach.call(document.querySelectorAll("a[data-cta]"), function (a) {
+    a.addEventListener("click", function () {
+      track("cta_click", { cta: a.getAttribute("data-cta") });
+    });
+  });
+})();
+</script>
+</body>
+</html>
+</body>
+</html>
