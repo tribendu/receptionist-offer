@@ -3,150 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <title>AI Receptionist for Home Services | Fullstack Agency</title>
-<meta name="description" content="An AI receptionist answers every call, books the job, and texts you the details. $97 a month for home service crews across the US. Built from your website on a 15-minute call.">
+<meta name="description" content="An AI receptionist answers the calls you can't get to, books the job, and texts you the details. Start with a free trial; if it doesn't work, you don't pay.">
 <meta property="og:title" content="AI Receptionist for Home Services | Fullstack Agency">
-<meta property="og:description" content="Your crew is on a job. The phone is ringing. An AI receptionist answers every call and books the work, for $97 a month.">
+<meta property="og:description" content="An AI receptionist answers the calls you can't get to, books the job, and texts you the details. Start with a free trial; if it doesn't work, you don't pay.">
 <meta property="og:type" content="website">
 <style>
   :root{
-    --ink:#0e1a2b; --ink2:#16263d; --paper:#f7f5f1; --card:#ffffff;
-    --amber:#f59e0b; --amber-dark:#b45309; --line:#e3ddd2; --muted:#5b6572;
-    --blue:#2563eb;
+    --bg:#050507; --bg-2:#0b0d12; --panel:#11141b; --panel-2:#171b24;
+    --ink:#ffffff; --muted:#aeb4c0; --line:rgba(255,255,255,.13); --line-strong:rgba(255,255,255,.22);
+    --accent:#d7ff3f; --accent-2:#81f7c2; --dark:#1a1c05;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth;}
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    color:var(--ink); background:var(--paper); line-height:1.55;
-    -webkit-font-smoothing:antialiased;
+    font-family:Inter,"Avenir Next","Segoe UI",Arial,sans-serif;
+    color:var(--ink); background:radial-gradient(circle at 78% 8%, rgba(215,255,63,.10), transparent 28%), linear-gradient(180deg,#090b0f 0%, var(--bg) 42%, #07080b 100%);
+    line-height:1.55; -webkit-font-smoothing:antialiased;
   }
   .wrap{max-width:960px; margin:0 auto; padding:0 20px;}
-
-  /* Top bar */
-  header.site{background:var(--ink); color:#fff;}
+  header.site{background:rgba(5,5,7,.85); border-bottom:1px solid var(--line);}
   .bar{display:flex; align-items:center; justify-content:space-between; padding:14px 0;}
-  .brand{font-weight:700; letter-spacing:.02em; font-size:17px;}
-  .brand span{color:var(--amber);}
-  .bar a.tel{color:#fff; text-decoration:none; font-weight:600; font-size:15px; white-space:nowrap;}
-
-  /* Hero */
-  .hero{background:var(--ink); color:#fff; padding:56px 0 64px;}
-  .hero h1{font-size:38px; line-height:1.15; letter-spacing:-.01em; max-width:640px;}
-  .hero p.lede{margin-top:18px; font-size:19px; color:#c9d4e2; max-width:600px;}
+  .brand{font-weight:700; letter-spacing:.02em; font-size:17px; color:#fff;}
+  .brand span{color:var(--accent);}
+  .bar a.page{color:var(--muted); text-decoration:none; font-weight:600; font-size:14px;}
+  .hero{padding:56px 0 64px;}
+  .hero h1{font-size:38px; line-height:1.15; letter-spacing:-.01em; max-width:640px; color:#fff;}
+  .hero p.lede{margin-top:18px; font-size:19px; color:var(--muted); max-width:600px;}
   .cta-row{margin-top:28px; display:flex; flex-wrap:wrap; gap:12px;}
   .btn{display:inline-block; text-decoration:none; font-weight:700; font-size:17px;
        padding:14px 22px; border-radius:10px; text-align:center;}
-  .btn-primary{background:var(--amber); color:#1a1305;}
-  .btn-primary:hover{background:#fbbf24;}
-  .btn-ghost{border:2px solid #3b4c63; color:#fff;}
-  .btn-ghost:hover{border-color:#64748b;}
-  .hero .fine{margin-top:14px; font-size:14px; color:#8fa1b8;}
-
-  /* Strip */
-  .strip{background:var(--amber); color:#241703;}
+  .btn-primary{background:var(--accent); color:var(--dark);}
+  .btn-primary:hover{background:#e4ff70;}
+  .btn-ghost{border:2px solid var(--line-strong); color:#fff;}
+  .btn-ghost:hover{border-color:#fff;}
+  .hero-points{margin-top:16px; font-size:15px; font-weight:600; color:var(--accent-2); max-width:620px;}
+  .hero .fine{margin-top:14px; font-size:14px; color:var(--muted);}
+  .strip{background:var(--accent); color:var(--dark);}
   .strip .wrap{padding-top:18px; padding-bottom:18px;}
   .strip p{font-size:17px; font-weight:600; max-width:760px;}
-
-  /* Sections */
   section{padding:52px 0;}
-  section h2{font-size:28px; letter-spacing:-.01em; margin-bottom:14px;}
+  section h2{font-size:28px; letter-spacing:-.01em; margin-bottom:14px; color:#fff;}
   section .sub{color:var(--muted); font-size:17px; max-width:680px;}
-  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px;}
-
-  .problem p{max-width:680px; font-size:17px; margin-top:12px;}
-  .problem strong{color:var(--amber-dark);}
-
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px;}
+  .problem p{max-width:680px; font-size:17px; margin-top:12px; color:var(--muted);}
+  .problem strong{color:var(--accent);}
   .steps{display:grid; gap:14px; margin-top:22px;}
   .step .num{display:inline-flex; align-items:center; justify-content:center;
-    width:34px; height:34px; border-radius:50%; background:var(--ink); color:#fff;
+    width:34px; height:34px; border-radius:50%; background:var(--accent); color:var(--dark);
     font-weight:700; margin-bottom:10px;}
-  .step h3{font-size:18px; margin-bottom:6px;}
+  .step h3{font-size:18px; margin-bottom:6px; color:#fff;}
   .step p{color:var(--muted); font-size:16px;}
-
-  .demo{background:var(--ink2); color:#fff;}
-  .demo h2{color:#fff;}
-  .demo p{color:#c9d4e2; max-width:640px; font-size:17px; margin-top:10px;}
-  .demo .big{font-size:30px; font-weight:800; letter-spacing:.02em; margin:18px 0 6px; color:#fff;}
-  .demo .fine{color:#8fa1b8; font-size:14px;}
-
-  .price-grid{display:grid; gap:14px; margin-top:22px;}
-  .plan .amount{font-size:40px; font-weight:800; letter-spacing:-.02em;}
-  .plan .amount small{font-size:17px; font-weight:600; color:var(--muted);}
-  .plan ul{list-style:none; margin-top:16px;}
-  .plan li{padding:9px 0 9px 30px; position:relative; border-top:1px solid var(--line); font-size:16px;}
-  .plan li::before{content:""; position:absolute; left:2px; top:14px; width:14px; height:14px;
-    border-radius:50%; background:var(--amber);
-    -webkit-mask:none;}
-  .plan li::after{content:""; position:absolute; left:6px; top:17px; width:6px; height:3px;
-    border-left:2px solid #241703; border-bottom:2px solid #241703; transform:rotate(-45deg);}
-  .aside p{font-size:16px; margin-bottom:10px;}
-  .aside .tag{display:inline-block; background:#fef3c7; color:#92400e; font-weight:700;
+  .trial{background:var(--bg-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .trial p{color:var(--muted); max-width:640px; font-size:17px; margin-top:10px;}
+  .trial .big{font-size:26px; font-weight:800; letter-spacing:-.01em; margin:18px 0 6px; color:var(--accent);}
+  .trial .fine{color:var(--muted); font-size:14px;}
+  .aside p{font-size:16px; margin-bottom:10px; color:var(--muted);}
+  .aside strong{color:#fff;}
+  .aside .tag{display:inline-block; background:rgba(215,255,63,.14); color:var(--accent); font-weight:700;
     font-size:13px; padding:4px 10px; border-radius:999px; margin-bottom:12px;}
-
   .trades{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;}
-  .trades span{background:#fff; border:1px solid var(--line); border-radius:999px;
-    padding:8px 16px; font-size:15px; font-weight:600;}
-
-  .faq details{background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-top:12px;}
-  .faq summary{font-weight:700; font-size:17px; cursor:pointer;}
+  .trades span{background:var(--panel); border:1px solid var(--line); border-radius:999px;
+    padding:8px 16px; font-size:15px; font-weight:600; color:var(--ink);}
+  .faq details{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-top:12px;}
+  .faq summary{font-weight:700; font-size:17px; cursor:pointer; color:#fff;}
   .faq details p{margin-top:10px; color:var(--muted); font-size:16px;}
-
-  .final{background:var(--ink); color:#fff; text-align:center; padding:64px 0;}
-  .final h2{color:#fff; font-size:32px; max-width:620px; margin:0 auto 12px;}
-  .final p{color:#c9d4e2; font-size:17px; max-width:520px; margin:0 auto;}
+  .final{background:var(--bg-2); border-top:1px solid var(--line); text-align:center; padding:64px 0;}
+  .final h2{font-size:32px; max-width:620px; margin:0 auto 12px;}
+  .final p{color:var(--muted); font-size:17px; max-width:520px; margin:0 auto;}
   .final .cta-row{justify-content:center;}
-
   footer{padding:26px 0 40px; color:var(--muted); font-size:14px;}
   footer a{color:var(--muted);}
-
   @media (min-width:760px){
     .hero h1{font-size:50px;}
     .steps{grid-template-columns:repeat(3,1fr);}
-    .price-grid{grid-template-columns:1.4fr 1fr;}
+    .trial-grid{display:grid; grid-template-columns:1.4fr 1fr; gap:14px; margin-top:22px;}
   }
   @media (max-width:420px){
     .hero h1{font-size:32px;}
     .btn{width:100%;}
-    .bar a.tel{font-size:14px;}
   }
 </style>
 </head>
 <body>
-
 <header class="site">
   <div class="wrap bar">
     <div class="brand">FULLSTACK <span>AGENCY</span></div>
-    <a class="tel" href="tel:+15122548524" data-cta="header_call">(512) 254-8524</a>
+    <a class="page" href="https://fullstackagency.net">fullstackagency.net</a>
   </div>
 </header>
-
-<section class="hero" style="padding-top:0;">
+<section class="hero" style="padding-top:32px;">
   <div class="wrap">
     <h1>Your crew is on a job. The phone is ringing.</h1>
-    <p class="lede">An AI receptionist answers every call, books the work, and texts you the details. $97 a month, built from your own website on a 15-minute call.</p>
+    <p class="lede">An AI receptionist answers the calls you can't get to, books the work, and texts you the details. Built from your own website, and you start with a free trial.</p>
+    <p class="hero-points">Answers the calls you can't get to &middot; Books the job on your calendar &middot; Texts you the caller's details</p>
     <div class="cta-row">
-      <a class="btn btn-primary" data-cta="hero_book" data-track-href href="https://app.profitlead.agency/book/s/15-minute-strategy-call-cmdt">Book a 15-minute call</a>
-      <a class="btn btn-ghost" data-cta="hero_demo" href="tel:+15122548524">Hear a live demo</a>
+      <a class="btn btn-primary" data-cta="hero_book" data-track-href href="https://app.profitlead.agency/book/s/15-minute-strategy-call-cmdt">Book a free 15-minute call</a>
     </div>
-    <p class="fine">No new phone number. Calls forward only when you can't answer.</p>
+    <p class="fine">Start with a free trial: if it doesn't work, you don't pay. No new phone number; calls forward only when you can't answer.</p>
   </div>
 </section>
-
 <div class="strip">
   <div class="wrap">
-    <p>Winter is the urgent-call season: burst pipes, dead furnaces, storm damage. The company that answers first gets the job.</p>
+    <p>Urgent calls don't wait: burst pipes, dead furnaces, storm damage.</p>
   </div>
 </div>
-
 <section class="problem">
   <div class="wrap">
     <h2>A missed call is a missed job</h2>
     <p>When a homeowner needs help, they call down the list until someone picks up. If your crew is working at a customer's house, that call goes to voicemail, and <strong>the job goes to the next name on the list</strong>.</p>
-    <p>One booked emergency job can pay for a full year of this. Every week after that is profit.</p>
+    <p>One booked emergency job can pay for a long stretch of service. Every week after that is profit.</p>
   </div>
 </section>
-
 <section>
   <div class="wrap">
     <h2>How it works</h2>
@@ -154,8 +123,8 @@
     <div class="steps">
       <div class="card step">
         <div class="num">1</div>
-        <h3>Book a 15-minute call</h3>
-        <p>We build your receptionist live, from your own website: your services, your area, the questions your customers actually ask.</p>
+        <h3>Book a free 15-minute call</h3>
+        <p>We map your receptionist from your own website: your services, your area, the questions your customers actually ask.</p>
       </div>
       <div class="card step">
         <div class="num">2</div>
@@ -170,55 +139,29 @@
     </div>
   </div>
 </section>
-
-<section class="demo">
+<section class="trial">
   <div class="wrap">
-    <h2>Hear it before you buy it</h2>
-    <p>Call the number below. The voice that answers is an AI receptionist like the one we would build for your business. Ask it something a customer would ask.</p>
-    <div class="big">(512) 254-8524</div>
-    <div class="cta-row" style="margin-top:14px;">
-      <a class="btn btn-primary" data-cta="demo_call" href="tel:+15122548524">Call the demo line</a>
-    </div>
-    <p class="fine">Available 24 hours a day. That is the point.</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>One plan, simple price</h2>
-    <p class="sub">Everything a home service business needs to stop losing calls.</p>
-    <div class="price-grid">
-      <div class="card plan">
-        <div class="amount">$97<small> / month</small></div>
-        <ul>
-          <li>Answers every call, 24 hours a day</li>
-          <li>Books jobs straight onto your calendar</li>
-          <li>Texts callers back when you miss a call</li>
-          <li>Takes messages with name, number and what they need</li>
-          <li>Sends you a summary after every call</li>
-        </ul>
+    <h2>Try it free before you decide</h2>
+    <div class="trial-grid">
+      <div class="card">
+        <div class="big">Free trial, real calls</div>
+        <p>Start with a free trial and put it on your real customer calls. If it doesn't work for you, you don't pay anything.</p>
       </div>
       <div class="card aside">
-        <div class="tag">Launch pricing</div>
-        <p><strong>One-time setup from $297.</strong> We build and tune your receptionist from your website.</p>
-        <p><strong>Add-ons from $47 / month.</strong> Appointment reminders, review requests and more when you want them.</p>
+        <div class="tag">No risk</div>
+        <p><strong>If it doesn't work, you don't pay.</strong> Put it on your actual customer calls and judge it there.</p>
+        <p><strong>Built from your website.</strong> Your services, your area, your customers' questions.</p>
       </div>
     </div>
   </div>
 </section>
-
 <section style="padding-top:0;">
   <div class="wrap">
     <h2>Built for crews that are out on jobs</h2>
     <p class="sub">Any home service business in the US where the team is at a customer's house, not at a desk.</p>
-    <div class="trades">
-      <span>HVAC</span><span>Plumbing</span><span>Electrical</span><span>Roofing</span>
-      <span>Garage doors</span><span>Appliance repair</span><span>Landscaping</span>
-      <span>Pest control</span><span>Cleaning</span><span>Handyman</span>
-    </div>
+    <div class="trades"><span>HVAC</span><span>Plumbing</span><span>Electrical</span><span>Roofing</span><span>Garage doors</span><span>Appliance repair</span><span>Landscaping</span><span>Pest control</span><span>Cleaning</span><span>Handyman</span></div>
   </div>
 </section>
-
 <section class="faq" style="padding-top:0;">
   <div class="wrap">
     <h2>Questions</h2>
@@ -228,11 +171,11 @@
     </details>
     <details>
       <summary>How fast can I start?</summary>
-      <p>You hear a working demo on the first call, built from your own website while you watch.</p>
+      <p>The first call scopes your setup from your own website. The free trial is where you judge it on real calls.</p>
     </details>
     <details>
-      <summary>What does it sound like?</summary>
-      <p>Call (512) 254-8524 and judge for yourself. That is a live AI receptionist, any hour of the day.</p>
+      <summary>What if it doesn't work for me?</summary>
+      <p>That is what the free trial is for. Judge it on your real calls; if it doesn't work, you don't pay.</p>
     </details>
     <details>
       <summary>What if a caller needs a human?</summary>
@@ -240,23 +183,20 @@
     </details>
   </div>
 </section>
-
 <section class="final">
   <div class="wrap">
     <h2>Every missed call is a job for someone else.</h2>
-    <p>Book a 15-minute call. We will build your demo on the call, from your website.</p>
+    <p>Book a free 15-minute call. You will see a working receptionist demo built for your business and a straight look at whether your software stack can cost less. Useful even if you don't buy.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" data-cta="final_book" data-track-href href="https://app.profitlead.agency/book/s/15-minute-strategy-call-cmdt">Book a 15-minute call</a>
+      <a class="btn btn-primary" data-cta="final_book" data-track-href href="https://app.profitlead.agency/book/s/15-minute-strategy-call-cmdt">Book a free 15-minute call</a>
     </div>
   </div>
 </section>
-
 <footer>
   <div class="wrap">
-    <p>Fullstack Agency · <a href="https://fullstackagency.net">fullstackagency.net</a> · (512) 254-8524</p>
+    <p>Fullstack Agency · <a href="https://fullstackagency.net">fullstackagency.net</a></p>
   </div>
 </footer>
-
 <script>
 (function () {
   "use strict";
@@ -333,5 +273,7 @@
   });
 })();
 </script>
+</body>
+</html>
 </body>
 </html>
